@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --color-primary:    #C49A2A;
+    --color-dark:       #3B2F2F;
+    --color-surface:    #5C4A32;
+    --color-bg:         #F5F0E8;
+    --color-text:       #1A1A1A;
+    --color-text-muted: #7A6A5A;
+    --color-success:    #4CAF77;
+    --color-white:      #FFFFFF;
+}
+
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #e5e7eb;
+}
+
+.mobile-container {
+    max-width: 390px;
+    margin: 0 auto;
+    background-color: var(--color-bg);
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Scrollbar hiding utility */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Snap scroll carousel */
+.snap-x {
+    scroll-snap-type: x mandatory;
+}
+.snap-start {
+    scroll-snap-align: start;
+}
+
+/* Custom select styling */
+select {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Map container */
+.leaflet-container {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Coffee bean icons */
+.bean-icon {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+.bean-icon.filled {
+    background-color: rgba(196, 154, 42, 0.2);
+}
+
+.bean-icon.empty {
+    background-color: rgba(0, 0, 0, 0.05);
+    opacity: 0.4;
+}
+
+/* Status stepper */
+.stepper-line {
+    flex: 1;
+    height: 2px;
+    background-color: #e5e7eb;
+}
+
+.stepper-line.completed {
+    background-color: var(--color-primary);
+}
+
+/* Card hover states */
+.product-card:hover {
+    transform: translateY(-2px);
+    transition: transform 0.2s ease;
+}
+
+/* Button active states */
+button:active {
+    transform: scale(0.97);
+}
+
+/* Page transitions */
+.page-enter {
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Bottom navbar safe area */
+.navbar-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Input focus styles */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    ring: 2px;
+    ring-color: var(--color-primary);
+}
+
+/* Gold button */
+.btn-gold {
+    background-color: var(--color-primary);
+    color: white;
+    border-radius: 9999px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+
+.btn-gold:hover {
+    background-color: #b08a24;
+}
+
+/* Promo carousel dots */
+.carousel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #d1d5db;
+    transition: background-color 0.2s;
+}
+
+.carousel-dot.active {
+    background-color: var(--color-primary);
+    width: 24px;
+    border-radius: 4px;
+}
